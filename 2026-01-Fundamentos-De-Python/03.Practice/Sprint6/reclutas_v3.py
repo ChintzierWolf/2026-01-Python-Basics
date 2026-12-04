@@ -13,10 +13,12 @@ import random
 # y continue → else valida el rango (si minimo/maximo no son None) y,
 # si todo está bien, return numero.
 
-def obtener_numero(mensaje, minimo, maximo):
+# NOTA (construcción): Se agregan valores por defecto (=None) en minimo y maximo para que puedan omitirse al llamar la función.
+def obtener_numero(mensaje, minimo=None, maximo=None):
     while True:
         try:
-            int(input(mensaje))
+            # NOTA (construcción): Es necesario guardar int(input(mensaje)) en la variable 'numero'; sin asignarlo, usar 'numero' abajo lanza NameError.
+            numero = int(input(mensaje))
         except ValueError:
             print("[ERROR] Ingrese solo numeros enteros. Intente nuevamente.")
             continue
@@ -88,14 +90,38 @@ def ver_tareas(lista_tareas):
 # return. Si hay, muéstralas, pide el número con obtener_numero(minimo=1,
 # maximo=len(lista_tareas)) y cambia "completada" a True en esa tarea.
 
+def marcar_completada(lista_tareas):
+    if not lista_tareas:
+        print("[INFO] No hay tareas registradas.")
+    else:
+        ver_tareas(lista_tareas)
+        numero = obtener_numero("Ingrese el número de la tarea a marcar como completada: ", minimo=1, maximo=len(lista_tareas))
+        lista_tareas[numero - 1]["completada"] = True
+        print(f"[OK] Tarea {numero} marcada como completada.")
 
 # TODO 8: Define eliminar_tarea(lista_tareas): igual que la anterior pero
 # eliminando con .pop(indice - 1) y confirmando qué se eliminó.
 
+def eliminar_tarea(lista_tareas):
+    if not lista_tareas:
+        print("[INFO] No hay tareas registradas.")
+    else:
+        ver_tareas(lista_tareas)
+        numero = obtener_numero("Ingrese el número de la tarea a eliminar: ", minimo=1, maximo=len(lista_tareas))
+        tarea = lista_tareas.pop(numero - 1)
+        print(f"[OK] Tarea {numero} eliminada: {tarea['descripcion']}")
 
 # TODO 9: Define mostrar_estadisticas(lista_tareas): imprime total,
 # completadas y pendientes. BONUS: porcentaje de progreso con :.1f
 
+def mostrar_estadisticas(lista_tareas):
+    total = len(lista_tareas)
+    completadas = sum(1 for tarea in lista_tareas if tarea["completada"])
+    pendientes = total - completadas
+    porcentaje = (completadas / total * 100) if total > 0 else 0
+    print(f"Total de tareas: {total}")
+    print(f"Completadas: {completadas} ({porcentaje:.1f}%)")
+    print(f"Pendientes: {pendientes}")
 
 # ========================================
 # FUNCIÓN DE MENÚ (UI)
@@ -105,11 +131,36 @@ def ver_tareas(lista_tareas):
 # 1. Agregar tarea / 2. Ver todas / 3. Marcar completada /
 # 4. Eliminar / 5. Estadísticas / 6. Salir
 
+def mostrar_menu():
+    print("\n" + "=" * 30)
+    print("GESTIÓN DE TAREAS — MENÚ PRINCIPAL")
+    print("=" * 30)
+    print("1. Agregar tarea")
+    print("2. Ver todas las tareas")
+    print("3. Marcar tarea como completada")
+    print("4. Eliminar tarea")
+    print("5. Mostrar estadísticas")
+    print("6. Salir")
+    print("=" * 30)
 
 # TODO 11: Define ejecutar_opcion(opcion, tareas): con if/elif llama a la
 # función correspondiente. Si opcion == 6 devuelve False (señal de salir);
 # en cualquier otro caso devuelve True para seguir en el menú.
 
+def ejecutar_opcion(opcion, tareas):
+    if opcion == 1:
+        agregar_tarea(tareas)
+    elif opcion == 2:
+        ver_tareas(tareas)
+    elif opcion == 3:
+        marcar_completada(tareas)
+    elif opcion == 4:
+        eliminar_tarea(tareas)
+    elif opcion == 5:
+        mostrar_estadisticas(tareas)
+    elif opcion == 6:
+        return False
+    return True
 
 # ========================================
 # FUNCIÓN PRINCIPAL (Main)
@@ -122,7 +173,27 @@ def ver_tareas(lista_tareas):
 #       llama ejecutar_opcion() y si devuelve False imprime la despedida y break.
 #   - except KeyboardInterrupt: avisa que se interrumpió y break.
 
+def main():
+    tareas = [
+        crear_tarea("Comprar leche"),
+        crear_tarea("Sacar la basura")
+    ]
+    # NOTA (interpretación): Al colocar while True dentro de try, el bloque except queda fuera del bucle.
+    try:
+        while True:
+            mostrar_menu()
+            opcion = obtener_numero("Ingrese una opcion: ", minimo=1, maximo=6)
+            if not ejecutar_opcion(opcion, tareas):
+                # NOTA (construcción): Imprimir la despedida antes del break cuando el usuario elige salir (opción 6).
+                print("¡Hasta luego!")
+                break
+    except KeyboardInterrupt:
+        # NOTA (interpretación): Como este except está fuera del while True, la excepción ya sacó el flujo del ciclo y no debe usarse 'break' (daría SyntaxError).
+        print("\n[INFO] Programa interrumpido por el usuario.")
 
 # TODO 13: Punto de entrada — ejecuta main() solo si el archivo corre directo:
 # if __name__ == "__main__":
 #     main()
+
+if __name__ == "__main__":
+    main()
