@@ -17,4 +17,4 @@ print(contador)
 # Imprime 5
 
 # Pregunta 3: ¿Cuál es la regla mental para saberlo sin ejecutar?
-# Imprime el contador global cuando esta dentro de la función, al igual que fuera de la función
+# Dentro de la función imprime el número que se asigna en la variable local, fuera de la función imprime el valor global

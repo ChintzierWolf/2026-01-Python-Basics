@@ -14,5 +14,5 @@ print("Frecuencia actualizada")
 # TypeError: 'tuple' object does not support item assignment
 
 # Pregunta 3: ¿Qué cambio mínimo permite que el código funcione?
-# Cambiar config_audio de tupla a lista
+# Cambiar config_audio de tupla () a lista [] porque las tuplas no se pueden modificar
 #config_audio = [440, 8, 2000]

@@ -24,3 +24,8 @@ print(math.pi)
 #  random.randint(1, 5) ¿puede devolver 5?  ¿Por qué?
 # Si, porque randint es inclusivo en ambos extremos
 print(random.randint(1, 5))
+
+# Pregunta 6:
+# Imprime aleatoriamente uno de los elementos dentro la lista
+escenarios = ["Principal", "Secundario", "Acústico"]
+print(random.choice(escenarios))
