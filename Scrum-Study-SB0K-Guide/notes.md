@@ -65,18 +65,16 @@ Se entrega en iteraciones que producen valor coherente, y se refina el producto 
 El desarrollo iterativo se lleva a cabo dentro del sprint, en el que se desarrolla el producto y se entrega un incremento del producto al Product Owner.
 El incremento del producto debe ser un producto que se pueda utilizar, es decir, que se pueda utilizar por los usuarios y que aporte valor al negocio.
 
+---
+
 ## Las 5 fases donde viven los 19 procesos
 
-### Fase | Procesos
+| Fase                          | Procesos                                                                                                           |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **INICIAR 6**                 | Crear la visión del proyecto. Identificar al Scrum Master y al Product Owner. Realizar el primer Release Planning. |
+| **PLANIFICAR Y ESTIMAR 5**    | Crear el Product Backlog. Definir el primer Sprint Planning.                                                       |
+| **IMPLEMENTAR 3**             | Ejecutar el Sprint Backlog. Realizar el Daily Scrum.                                                               |
+| **REVISAR Y RETROSPECTIVA 5** | Revisar el Sprint Backlog. Realizar el Sprint Retrospective.                                                       |
+| **CERRAR Y ENTREGAR 2**       | Cerrarx el proyecto. Entregar el producto.                                                                         |
 
-´´´table
-INICIAR 6 | Crear la visión del proyecto. Identificar al Scrum Master y al Product Owner. Realizar el primer Release Planning.
-
-PLANIFICAR Y ESTIMAR 5 | Crear el Product Backlog. Definir el primer Sprint Planning.
-
-IMPLEMENTAR 3 | Ejecutar el Sprint Backlog. Realizar el Daily Scrum.
-
-REVISAR Y RETROSPECTIVA 5 | Revisar el Sprint Backlog. Realizar el Sprint Retrospective.
-
-CERRAR Y ENTREGAR 2 | Cerrar el proyecto. Entregar el producto.
-´´´
+---
