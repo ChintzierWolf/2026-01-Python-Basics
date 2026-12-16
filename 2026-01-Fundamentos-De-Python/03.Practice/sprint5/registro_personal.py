@@ -66,7 +66,7 @@ else:
 
 # ── OPERACION 3: BUSQUEDA por nombre con guardia anti-KeyError ─
 # TODO 4
-bus_nombre = input("Ingrese el nombre del empleado a buscar: ").strip()
+busc_nombre = input("Ingrese el nombre del empleado a buscar: ").strip()
 encontrado = False
 
 for empleado in empleados:
