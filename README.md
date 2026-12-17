@@ -12,11 +12,12 @@ El repositorio está organizado en dos secciones principales, pensadas para sepa
 
 ### 1. 📘 `2026-01-Fundamentos-De-Python`
 
-Estructurada bajo una metodología de aprendizaje práctico en tres fases que cubren **7 Sprints** y **13 semanas de práctica**:
+Estructurada bajo una metodología de aprendizaje práctico que abarca **7 Sprints** y **14 semanas de práctica**, organizada en tres fases más un proyecto integrador final:
 
 - **`01.Learn/` (Aprender):** Ejemplos guiados y laboratorios en código (`Sprint1` a `Sprint6` y `sprint7`) para comprender cada concepto, detectar errores comunes y explorar casos límite.
-- **`02.Doing/` (Hacer):** Ejercicios de seguimiento y entregables organizados de `Sprint1` a `Sprint7`, que incluyen la serie de **65 Drills semanales** (`Drills_Semana_1` a `Drills_Semana_13`).
-- **`03.Practice/` (Practicar):** Retos independientes y proyectos cortos para consolidar lo aprendido (scripts iniciales en la raíz de la carpeta y subcarpetas `sprint4/`, `sprin5/`, `Sprint6/` y `sprint7/`).
+- **`02.Doing/` (Hacer):** Ejercicios de seguimiento y entregables organizados de `Sprint1` a `Sprint7`, que incluyen la serie de **70 Drills semanales** (`Drills_Semana_1` a `Drills_Semana_14`).
+- **`03.Practice/` (Practicar):** Retos independientes y proyectos cortos para consolidar lo aprendido (scripts iniciales en la raíz de la carpeta y subcarpetas `sprint4/`, `sprint5/`, `Sprint6/` y `sprint7/`). En `sprint7/` se incluyen recursos específicos de preparación para el examen (`bitacora_pcep_personal.py`, `preguntas_PCEP.py`, `trampas_colecciones.py` y `gran_repaso.py`).
+- **`Project/` (Proyecto Capstone):** Proyecto integrador final en `proyecto_capstone.py` (*Sistema de Gestión de Inventario*), que reúne validación de entradas, manejo de excepciones (`try/except`), CRUD completo sobre listas y diccionarios, búsquedas, alertas de stock bajo y reportes tabulares en consola.
 
 #### Mapa de Temas por Sprint
 
@@ -28,7 +29,7 @@ Estructurada bajo una metodología de aprendizaje práctico en tres fases que cu
 | **Sprint 4** | 7 – 8 | Colecciones secuenciales: listas y tuplas |
 | **Sprint 5** | 9 – 10 | Diccionarios y manipulación avanzada de cadenas (`str`) |
 | **Sprint 6** | 11 – 12 | Funciones, alcance (*scope*), modularización y manejo de errores |
-| **Sprint 7** | 13 | Repaso integrador, trampas de alcance/colecciones y excepciones |
+| **Sprint 7** | 13 – 14 | Repaso integrador PCEP, trampas de alcance/colecciones, excepciones y Proyecto Capstone |
 
 ### 2. 🎓 `Python-PCEP`
 
@@ -55,9 +56,10 @@ Ruta de estudio intensiva enfocada en el temario oficial del examen **`PCEP-30-0
 
 ### Flujo de estudio recomendado
 1. Revisar y ejecutar los ejemplos base en `2026-01-Fundamentos-De-Python/01.Learn/`.
-2. Completar los Drills y entregables semanales en `2026-01-Fundamentos-De-Python/02.Doing/`.
-3. Resolver los retos en `2026-01-Fundamentos-De-Python/03.Practice/` sin apoyos externos.
+2. Completar los Drills (`Drill1` a `Drill70`) y entregables semanales en `2026-01-Fundamentos-De-Python/02.Doing/`.
+3. Resolver los retos en `2026-01-Fundamentos-De-Python/03.Practice/` y repasar con los ejercicios de autoevaluación PCEP en `sprint7/`.
 4. Reforzar cada semana con los ejercicios de certificación en `Python-PCEP/semana-1/` hasta `semana-13/`.
+5. Integrar todo lo aprendido ejecutando y extendiendo el proyecto final en `2026-01-Fundamentos-De-Python/Project/proyecto_capstone.py`.
 
 ### Ejecución rápida
 Desde la raíz del repositorio puedes ejecutar cualquier script con:
@@ -66,7 +68,13 @@ Desde la raíz del repositorio puedes ejecutar cualquier script con:
 python Python-PCEP/semana-1/hola.py
 ```
 
-*(En Windows, si usas el lanzador oficial, también puedes usar `py Python-PCEP/semana-1/hola.py`).*
+O ejecutar el Proyecto Capstone del curso:
+
+```bash
+python 2026-01-Fundamentos-De-Python/Project/proyecto_capstone.py
+```
+
+*(En Windows, si usas el lanzador oficial, también puedes usar `py` en lugar de `python`).*
 
 ---
 
